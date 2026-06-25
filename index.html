@@ -3,64 +3,487 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alpha Academy | Rajshahi</title>
+    <title>Alpha Academy - Modern & Responsive School Site</title>
+    <link rel="icon" href="https://via.placeholder.com/64x64.png?text=A" type="image/png">
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; color: #333; }
-        header { background-color: #007bff; color: white; padding: 20px; text-align: center; }
-        nav { background-color: #28a745; padding: 15px; text-align: center; color: white; }
-        nav button { background: #ff9800; border: none; padding: 5px 15px; color: white; cursor: pointer; border-radius: 4px; margin: 0 5px; }
-        .container { display: flex; max-width: 1200px; margin: 20px auto; gap: 20px; padding: 0 10px; }
-        .main-content { flex: 3; }
-        .sidebar { flex: 1; }
-        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .footer { background: #222; color: #eee; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-        h2, h3 { color: #28a745; }
+        :root {
+            --primary-blue: #007bff;
+            --secondary-green: #28a745;
+            --accent-orange: #ff9800;
+            --bg-light: #f4f7f6;
+            --text-dark: #333;
+            --card-border: #e0e0e0;
+        }
+
+        /* --- GLOBAL & RESPONSIVE RESET --- */
+        body {
+            font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            margin-top: 0;
+            font-weight: 600;
+            color: #222;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Full width flow on mobile */
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-placeholder { 
+            width: 50px; 
+            height: 50px; 
+            background: rgba(255,255,255,0.9) url('https://via.placeholder.com/50x50.png?text=A') no-repeat center; 
+            border-radius: 8px; 
+        }
+        .school-name { font-size: 24px; font-weight: 700; }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.9);
+            padding: 5px;
+            border-radius: 8px;
+            width: 100%; /* Force width on small screens */
+            max-width: 300px;
+            margin-top: 10px; /* Space on small screens */
+        }
+        .search-container input { border: none; padding: 5px; background: transparent; outline: none; width: 100%; }
+        .search-container button { background: var(--accent-orange); border: none; padding: 5px 15px; border-radius: 6px; cursor: pointer; }
+
+        nav {
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+        .nav-links li { font-size: 14px; text-transform: uppercase; }
+        
+        .nav-actions { display: flex; gap: 10px; margin-top: 10px; /* Space for mobile flow */ }
+        .nav-actions button {
+            border: none;
+            padding: 8px 18px;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        .btn-notice { background-color: var(--accent-orange); }
+        .btn-login { background-color: white; color: var(--text-dark); border: 1px solid var(--card-border); }
+
+        /* --- MAIN CONTAINER & CONTENT --- */
+        .main-wrapper {
+            flex: 1;
+            padding: 30px 5%;
+        }
+
+        .site-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+        }
+
+        /* CARD STYLING */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+        }
+        .card h2 { font-size: 20px; color: var(--secondary-green); margin-bottom: 15px; }
+        .card h3 { font-size: 18px; margin-bottom: 10px; color: #222; }
+
+        /* CONTENT COLUMNS (Modern Grid based) */
+        .main-column { grid-column: span 9; display: flex; flex-direction: column; gap: 25px; }
+        .sidebar { grid-column: span 3; display: flex; flex-direction: column; gap: 25px; }
+
+        /* --- SPECIFIC CARDS --- */
+        .headline-card p { font-size: 15px; color: #555; font-style: italic; border-left: 3px solid var(--secondary-green); padding-left: 10px; }
+
+        .latest-notices ul { list-style: none; padding: 0; margin: 0; }
+        .latest-notices li {
+            border-bottom: 1px solid var(--card-border);
+            padding: 15px 0;
+            display: grid;
+            grid-template-columns: 80px 1fr 100px; /* Optimized list: Date, Title, Action */
+            gap: 15px;
+            align-items: center;
+        }
+        .latest-notices li:last-child { border-bottom: none; }
+        .notice-date { font-weight: bold; color: var(--primary-blue); font-size: 13px; }
+        .notice-title { font-size: 14px; font-weight: 500; }
+        .notice-icon-bar { display: flex; gap: 8px; justify-content: flex-end; }
+        .notice-icon { width: 22px; height: 22px; cursor: pointer; }
+
+        .event-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+        .cal-day-name { font-weight: 600; font-size: 12px; color: #777; padding-bottom: 5px; }
+        .cal-date { 
+            background: #f1f3f2; 
+            padding: 8px; 
+            border-radius: 4px; 
+            font-size: 13px; 
+            cursor: pointer; 
+            border: 1px solid transparent; 
+        }
+        .cal-date.active { background: var(--secondary-green); color: white; border-color: var(--secondary-green); }
+        .cal-date:hover:not(.active) { border-color: var(--secondary-green); background: white; color: var(--secondary-green); }
+
+        /* PHOTO GRID TEMPLATES */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+        .gallery-img-placeholder {
+            width: 100%;
+            height: 90px;
+            background-color: #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .gallery-img-placeholder:hover { transform: scale(1.03); }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 10px;
+            text-align: center;
+        }
+        .achiever-card { display: flex; flex-direction: column; align-items: center; }
+        .achiever-img-placeholder {
+            width: 60px;
+            height: 60px;
+            background-color: #f1f1f1;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .achiever-name { font-size: 11px; font-weight: 600; margin-top: 6px; color: #444; }
+
+        /* PRINCIPAL & INFO CARDS */
+        .profile-card { align-items: center; text-align: center; }
+        .profile-img { width: 100px; height: 100px; background-color: #ddd; border-radius: 50%; margin-bottom: 15px; border: 3px solid #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .profile-card ul { list-style: none; padding: 0; font-size: 13px; color: #666; text-align: left; width: 100%; margin-top: 10px; }
+        .profile-card li::before { content: "•"; color: var(--secondary-green); display: inline-block; width: 1em; margin-left: -1em; }
+
+        .info-card h3 { color: var(--primary-blue); }
+        .info-card p { font-size: 14px; display: flex; gap: 8px; margin: 8px 0; }
+        .info-card strong { color: #555; }
+        
+        .history-impact-img { 
+            width: 100%; 
+            height: 120px; 
+            background: #eee; 
+            border-radius: 8px; 
+            margin-top: 10px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #888; 
+            font-size: 12px;
+            background-image: url('https://via.placeholder.com/200x120.png?text=Impact');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2c3e50;
+            color: #eee;
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            font-size: 14px;
+        }
+        footer h4 { color: white; margin-bottom: 15px; font-size: 16px; text-transform: uppercase; }
+        footer p { margin: 8px 0; line-height: 1.5; color: #ccc; }
+        footer ul { list-style: none; padding: 0; }
+        footer li { margin-bottom: 8px; color: #aaa; cursor: pointer; }
+        footer li:hover { color: white; text-decoration: underline; }
+
+        .contact-info p { display: flex; gap: 8px; }
+
+        /* --- MEDIA QUERIES (TRUE RESPONSIVENESS) --- */
+        
+        /* 1. Large Screen Adjustments (1200px+) */
+        @media (min-width: 1200px) {
+            .site-grid { gap: 30px; }
+            .header-left, nav, .main-wrapper { padding-left: 10%; padding-right: 10%; }
+        }
+
+        /* 2. Tablet Adjustments (below 992px) */
+        @media (max-width: 992px) {
+            .site-grid { grid-template-columns: 1fr; gap: 20px; }
+            .main-column, .sidebar { grid-column: span 1; }
+            
+            /* Flow nav for tablet */
+            .nav-links { gap: 15px; font-size: 13px; }
+            .nav-actions { width: 100%; justify-content: space-between; margin-top: 10px; }
+            
+            .header-left, nav, .main-wrapper { padding-left: 3%; padding-right: 3%; }
+        }
+
+        /* 3. Mobile Adjustments (below 768px) */
+        @media (max-width: 768px) {
+            header { padding: 10px 3%; }
+            .school-name { font-size: 20px; }
+            
+            .nav-links { 
+                position: fixed; top: 100px; left: 0; right: 0;
+                background-color: var(--secondary-green);
+                flex-direction: column; gap: 0; width: 100%;
+                max-height: 0; overflow: hidden; transition: max-height 0.3s;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+            .nav-links.active { max-height: 50vh; overflow-y: auto; } /* Expand nav */
+            .nav-links li { padding: 15px 3%; border-bottom: 1px solid rgba(255,255,255,0.05); width: 100%; }
+            
+            /* Custom Mobile Nav Button (not on photo but needed for real site) */
+            .nav-actions { margin-top: 0; flex-wrap: wrap; }
+            .nav-actions button { padding: 6px 12px; font-size: 12px; }
+            
+            .site-grid { gap: 15px; }
+            .card { padding: 15px; }
+            
+            /* Simplify list layout */
+            .latest-notices li { grid-template-columns: 1fr 60px; gap: 8px; }
+            .notice-date { display: block; margin-bottom: 5px; }
+            .notice-icon-bar { grid-column: 2; align-self: flex-start; justify-content: flex-end; }
+            
+            footer { grid-template-columns: 1fr; padding: 25px 3%; }
+        }
     </style>
 </head>
 <body>
 
-<header><h1>Alpha Academy</h1></header>
+<header>
+    <div class="header-left">
+        <div class="logo-placeholder"></div>
+        <div class="school-name">ALPHA ACADEMY</div>
+    </div>
+    <div class="search-container">
+        <input type="text" placeholder="Search...">
+        <button><img src="https://via.placeholder.com/18x18.png?text=🔍" alt="Search Icon"></button>
+    </div>
+</header>
 
 <nav>
-    Home | Introduction | General Information | Students | Class Routine | Holidays | Admission Application | Others
-    <button>Notice</button> <button>Login</button>
+    <ul class="nav-links">
+        <li>HOME</li>
+        <li>INTRO</li>
+        <li>ACADEMICS</li>
+        <li>STUDENTS</li>
+        <li>NEWS</li>
+        <li>GALLERY</li>
+        <li>CONTACT</li>
+    </ul>
+    <div class="nav-actions">
+        <button class="btn-notice">NOTICE</button>
+        <button class="btn-login">LOGIN</button>
+    </div>
 </nav>
 
-<div class="container">
-    <main class="main-content">
-        <section class="card">
-            <h2>Education is the backbone of the nation, let's come together for education!</h2>
-            <p>Education is the means for the progress of our nation; it shows the way through the light of knowledge. Let us all join together with education and move forward on the path of national progress.</p>
-        </section>
-
-        <section class="card">
-            <h2>Latest Notices</h2>
-            <ul>
-                <li>2025-09-15: Second Semester Exam for Students</li>
-                <li>2025-09-09: Regarding Notices</li>
-                <li>2025-09-09: Notice for Respected Students</li>
-            </ul>
-        </section>
-    </main>
-
-    <aside class="sidebar">
-        <div class="card">
-            <h3>Principal: Shimul Parvin</h3>
-            <p>Kids English Spoken, Singapore Math, Phonics, Pre-School, and Art Instructor.</p>
-        </div>
-        <div class="card">
-            <h3>Institutional Info</h3>
-            <p>Established: 2020<br>EIIN No: 123456<br>Phone: 01842833093</p>
-        </div>
-    </aside>
+<div class="main-wrapper">
+    <div class="site-grid">
+        
+        <main class="main-column">
+            
+            <section class="card headline-card">
+                <h2>Education is the backbone of the nation, let's come together for education!</h2>
+                <p>Education is the means for the progress of our nation; it shows the way through the light of knowledge. Let us all join together with education and move forward on the path of national progress.</p>
+            </section>
+            
+            <section class="card latest-notices">
+                <h2>LATEST NEWS</h2>
+                <ul>
+                    <li>
+                        <div class="notice-date">2025-09-15</div>
+                        <div class="notice-title">Second Semester Exam for Students</div>
+                        <div class="notice-icon-bar">
+                            <img src="https://via.placeholder.com/22x22.png?text=📂" class="notice-icon" alt="View Icon">
+                            <img src="https://via.placeholder.com/22x22.png?text=⬇️" class="notice-icon" alt="Download Icon">
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notice-date">2025-09-09</div>
+                        <div class="notice-title">Regarding Notices for Respected Students</div>
+                        <div class="notice-icon-bar">
+                            <img src="https://via.placeholder.com/22x22.png?text=📂" class="notice-icon" alt="View Icon">
+                            <img src="https://via.placeholder.com/22x22.png?text=⬇️" class="notice-icon" alt="Download Icon">
+                        </div>
+                    </li>
+                    <li>
+                        <div class="notice-date">2025-09-01</div>
+                        <div class="notice-title">Admission Application Open for 2026 Session</div>
+                        <div class="notice-icon-bar">
+                            <img src="https://via.placeholder.com/22x22.png?text=📂" class="notice-icon" alt="View Icon">
+                            <img src="https://via.placeholder.com/22x22.png?text=⬇️" class="notice-icon" alt="Download Icon">
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="card event-calendar">
+                <h2>EVENT CALENDAR</h2>
+                <div class="event-calendar-grid">
+                    <div class="cal-day-name">Sun</div><div class="cal-day-name">Mon</div><div class="cal-day-name">Tue</div><div class="cal-day-name">Wed</div><div class="cal-day-name">Thu</div><div class="cal-day-name">Fri</div><div class="cal-day-name">Sat</div>
+                    
+                    <div class="cal-date">3</div><div class="cal-date active">4</div><div class="cal-date">5</div><div class="cal-date">6</div><div class="cal-date">7</div><div class="cal-date">8</div><div class="cal-date">9</div>
+                    <div class="cal-date">10</div><div class="cal-date">11</div><div class="cal-date">12</div><div class="cal-date">13</div><div class="cal-date">14</div><div class="cal-date">15</div><div class="cal-date">16</div>
+                </div>
+            </section>
+            
+            <section class="card student-achievement">
+                <h2>STUDENT ACHIVEMENT</h2>
+                <div class="achievement-grid">
+                    <div class="achiever-card">
+                        <div class="achiever-img-placeholder"></div>
+                        <div class="achiever-name">Sadia Munni</div>
+                        <div class="achiever-detail" style="font-size:9px; color:#888;">GPA 5</div>
+                    </div>
+                    <div class="achiever-card">
+                        <div class="achiever-img-placeholder"></div>
+                        <div class="achiever-name">Sadia Islam</div>
+                        <div class="achiever-detail" style="font-size:9px; color:#888;">Scholastic</div>
+                    </div>
+                    <div class="achiever-card">
+                        <div class="achiever-img-placeholder"></div>
+                        <div class="achiever-name">Ayesha Khan</div>
+                        <div class="achiever-detail" style="font-size:9px; color:#888;">Cultural</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card gallery">
+                <h2>GALLERY</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-img-placeholder"></div>
+                    <div class="gallery-img-placeholder"></div>
+                    <div class="gallery-img-placeholder"></div>
+                    <div class="gallery-img-placeholder"></div>
+                    <div class="gallery-img-placeholder"></div>
+                    <div class="gallery-img-placeholder"></div>
+                </div>
+            </section>
+            
+        </main>
+        
+        <aside class="sidebar">
+            
+            <section class="card profile-card">
+                <div class="profile-img"></div>
+                <h3>Principal: Shimul Parvin</h3>
+                <p style="font-size: 13px; color: #777;">Read about her...</p>
+                <ul>
+                    <li>Kids English Spoken Course Instructor</li>
+                    <li>Singapore Math Course Instructor</li>
+                    <li>Phonics Course Instructor</li>
+                    <li>Pre-School Teacher</li>
+                    <li>Art Teacher</li>
+                </ul>
+            </section>
+            
+            <section class="card info-card">
+                <h3>INSTITUTIONAL INFO</h3>
+                <p><img src="https://via.placeholder.com/16x16.png?text=📅" alt="Date"> <strong>Established:</strong> 2020</p>
+                <p><img src="https://via.placeholder.com/16x16.png?text=🆔" alt="EIIN"> <strong>EIIN No:</strong> 123456</p>
+                <p><img src="https://via.placeholder.com/16x16.png?text=📍" alt="Location"> Uposhohor, Rajshahi</p>
+            </section>
+            
+            <section class="card history-impact">
+                <h3>HISTORY & IMPACT</h3>
+                <p style="font-size: 13px; color: #555;">Our school, founded in 2020, stands as a historic hub for literacy and culture, proudly improving students’ education and ideals.</p>
+                <div class="history-impact-img"></div>
+                <p style="font-size: 12px; color: #777; margin-top: 10px; cursor: pointer; text-decoration: underline;">Read more...</p>
+            </section>
+            
+        </aside>
+        
+    </div>
 </div>
 
 <footer class="footer">
-    <div><h3>Contact</h3><p>alphaacademybangladesh@gmail.com<br>01842833093<br>Uposhohor, Rajshahi</p></div>
-    <div><h3>Footer Menu 1</h3>Notice Board, Exam Results, Online Admission</div>
-    <div><h3>Footer Menu 2</h3>History, Academic Calendar, Contact, Holidays</div>
-    <div><h3>Footer Menu 3</h3>Our Services, Privacy Policy, Terms, Sitemap</div>
+    <div class="footer-column contact-info">
+        <h4>Contact</h4>
+        <p><img src="https://via.placeholder.com/16x16.png?text=✉️" alt="Email"> alphaacademybangladesh@gmail.com</p>
+        <p><img src="https://via.placeholder.com/16x16.png?text=📞" alt="Phone"> 01842833093</p>
+        <p><img src="https://via.placeholder.com/16x16.png?text=📍" alt="Location"> House 160 (3rd Floor), Sector #2, Uposhohor, Rajshahi</p>
+    </div>
+    <div class="footer-column">
+        <h4>Footer Menu 1</h4>
+        <ul>
+            <li>Notice Board</li>
+            <li>Exam Results</li>
+            <li>Online Admission Application</li>
+        </ul>
+    </div>
+    <div class="footer-column">
+        <h4>Footer Menu 2</h4>
+        <ul>
+            <li>History of the Institution</li>
+            <li>Academic Calendar</li>
+            <li>Contact Us</li>
+            <li>Holidays</li>
+        </ul>
+    </div>
+    <div class="footer-column">
+        <h4>Footer Menu 3</h4>
+        <ul>
+            <li>Our Services</li>
+            <li>Privacy Policy</li>
+            <li>Terms and Conditions</li>
+            <li>Sitemap</li>
+        </ul>
+    </div>
 </footer>
+
+<script>
+    // --- MOBILE NAV TENTATIVE INTERACTION ---
+    // (This part requires real menu icons not on photo to fully work,
+    // but code below makes sure it flow logically with media query)
+    const navLinks = document.querySelector('.nav-links');
+    
+    // Tentative toggle for mobile on scroll/click
+    window.addEventListener('click', function(e) {
+        if (window.innerWidth < 768 && !navLinks.contains(e.target) && !e.target.closest('.search-container')) {
+             navLinks.classList.remove('active');
+        }
+    });
+
+    // Handle flow logically with CSS media query active state
+</script>
 
 </body>
 </html>
